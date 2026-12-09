@@ -1,0 +1,36 @@
+{
+  "name": "resolveit",
+  "version": "1.0.0",
+  "description": "MERN service desk with workload assignment and resolution deadlines",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "dev": "node scripts/dev.js",
+    "start": "node server/start.js",
+    "build": "vite build",
+    "seed": "node scripts/seed.js",
+    "test:browser": "npm run build && node tests/browser.js"
+  },
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^12.0.0",
+    "playwright": "^1.65.2",
+    "prettier": "^3.10.2",
+    "supertest": "^7.3.2",
+    "vite": "^8.4.2"
+  },
+  "engines": {
+    "node": ">=24.11.0"
+  }
+}

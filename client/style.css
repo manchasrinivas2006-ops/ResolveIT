@@ -1,0 +1,411 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: Inter, "Segoe UI", sans-serif;
+  color: #15353b;
+  background: #f4f6f3;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button {
+  border: 0;
+  background: #096856;
+  color: white;
+  border-radius: 7px;
+  font-weight: 650;
+  padding: 11px 16px;
+  cursor: pointer;
+}
+button:hover {
+  filter: brightness(0.92);
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #47a995;
+  outline-offset: 2px;
+}
+.secondary {
+  background: white;
+  border: 1px solid #ccd6d0;
+  color: #264e46;
+}
+.link,
+.titleLink {
+  background: none;
+  color: #175d4d;
+  padding: 0;
+}
+.titleLink {
+  text-align: left;
+  font-size: 15px;
+}
+.titleLink:hover,
+.link:hover {
+  text-decoration: underline;
+}
+header,
+.login aside {
+  background: #12343b;
+  color: #fff;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 16px max(5%, calc((100vw - 1200px) / 2));
+  min-height: 78px;
+}
+.brand {
+  font-size: 24px;
+  letter-spacing: -1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  background: #9ae5b9;
+  color: #143c35;
+  border-radius: 10px 3px 10px 3px;
+  width: 33px;
+  height: 33px;
+  font-weight: 850;
+}
+.headerDesk {
+  border-left: 1px solid #507175;
+  padding-left: 25px;
+  color: #c9d9d8;
+}
+.identity {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 14px;
+}
+.identity small {
+  color: #c0d0cb;
+}
+.quiet {
+  border: 1px solid #537277;
+  background: transparent;
+  color: white;
+}
+.workspace {
+  max-width: 1300px;
+  margin: auto;
+  padding: 46px 5%;
+}
+.intro,
+.toolbar,
+.toolbar > div,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.intro,
+.toolbar {
+  justify-content: space-between;
+}
+.intro {
+  margin-bottom: 25px;
+}
+.intro small,
+.login aside small {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 750;
+  color: #34715d;
+}
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  margin: 6px 0;
+  line-height: 1.12;
+  letter-spacing: -2px;
+}
+h2 {
+  font-size: 21px;
+  letter-spacing: -0.6px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.stats > div,
+.panel {
+  background: white;
+  border: 1px solid #d8e0db;
+  border-radius: 12px;
+}
+.stats > div {
+  padding: 22px;
+}
+.stats strong {
+  display: block;
+  font-size: 36px;
+  margin-top: 8px;
+  letter-spacing: -1px;
+}
+.stats span,
+dt,
+small {
+  color: #526860;
+}
+.stats > div:first-child {
+  background: #def1df;
+  border-color: #c1dcc4;
+}
+.toolbar,
+footer {
+  padding: 20px 22px;
+}
+.toolbar h2 {
+  margin: 0;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+th,
+td {
+  text-align: left;
+  padding: 16px 12px;
+  border-bottom: 1px solid #e3e9e4;
+}
+th {
+  background: #f6f8f5;
+  color: #536659;
+  font-size: 12px;
+}
+th:first-child,
+td:first-child {
+  padding-left: 22px;
+}
+small {
+  display: block;
+  margin-top: 4px;
+}
+.badge {
+  display: inline-block;
+  border-radius: 5px;
+  padding: 4px 8px;
+  background: #eef1ed;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.CRITICAL,
+.BREACHED {
+  color: #9a3238;
+  background: #fbe9e7;
+}
+.HIGH {
+  color: #915022;
+  background: #fff0d9;
+}
+.MET,
+.ON_TRACK,
+.RESOLVED {
+  color: #266343;
+  background: #e6f4e9;
+}
+.IN_PROGRESS,
+.NORMAL {
+  color: #385e87;
+  background: #eaf0f9;
+}
+footer,
+.empty {
+  font-size: 13px;
+  color: #596f62;
+}
+.empty {
+  padding: 16px 22px;
+}
+.form {
+  max-width: 680px;
+  padding: 28px;
+}
+label {
+  display: grid;
+  gap: 7px;
+  margin: 16px 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+input,
+textarea,
+select {
+  width: 100%;
+  border: 1px solid #becdc5;
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: white;
+  color: #1d3732;
+}
+textarea {
+  resize: vertical;
+}
+.toolbar input {
+  width: 190px;
+}
+.toolbar select {
+  width: auto;
+}
+.pair,
+.detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.pad {
+  padding: 24px;
+}
+.detail {
+  align-items: start;
+  grid-template-columns: 1.2fr 1fr;
+}
+.detail .panel {
+  margin-bottom: 16px;
+}
+.detail h2 {
+  margin: 12px 0;
+}
+.prose {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+dl {
+  margin: 20px 0;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #e3e9e4;
+  padding: 11px 0;
+  font-size: 14px;
+}
+dd {
+  margin: 0;
+  text-align: right;
+}
+[role="alert"] {
+  background: #fff0e8;
+  color: #873e26;
+  padding: 12px;
+  border-radius: 6px;
+}
+.login {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.login aside {
+  padding: 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.login aside > div {
+  margin: auto 0;
+}
+.login aside small {
+  color: #9ae5b9;
+}
+.login aside h1 {
+  font-size: clamp(42px, 6vw, 88px);
+  margin: 12px 0 24px;
+}
+.login aside p {
+  color: #c4d6d1;
+  max-width: 365px;
+  line-height: 1.6;
+}
+.login form {
+  width: min(360px, 83%);
+  margin: auto;
+}
+.login form button {
+  width: 100%;
+  margin: 8px 0;
+}
+.login form h2 {
+  font-size: 32px;
+}
+@media (max-width: 760px) {
+  .workspace {
+    padding: 24px 4%;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .stats > div {
+    padding: 14px;
+  }
+  .toolbar,
+  .intro {
+    flex-wrap: wrap;
+  }
+  .toolbar > div {
+    flex-wrap: wrap;
+  }
+  .detail,
+  .login {
+    grid-template-columns: 1fr;
+  }
+  .login aside {
+    padding: 24px;
+  }
+  .login aside > div {
+    margin-top: 20px;
+  }
+  .login aside h1 {
+    font-size: 36px;
+  }
+  .login aside p {
+    margin-bottom: 0;
+  }
+  .login form {
+    padding: 28px 0;
+  }
+  .headerDesk {
+    display: none;
+  }
+  header {
+    padding: 12px;
+    gap: 8px;
+  }
+  .identity {
+    gap: 8px;
+  }
+  .detail dd {
+    max-width: 60%;
+  }
+}
