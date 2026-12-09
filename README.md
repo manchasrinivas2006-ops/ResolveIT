@@ -101,7 +101,7 @@ The Node.js test runner checks all nine priority combinations, four deadline dur
 
 ## AI development experience
 
-All three CodeZero reviews are complete.
+All five planned CodeZero reviews are complete.
 
 ### Review 1 — SLA deadline boundary
 
@@ -114,6 +114,18 @@ CodeZero traced `agentsByWorkload()` in `server/app.js`. Active agents with no o
 ### Review 3 — Comment ownership
 
 CodeZero traced the employee ticket lookup in `server/app.js`. It checks both ticket ID and requester ID. When Bea tries to comment on Maya's ticket, the lookup returns no match and the API responds with HTTP 404 before the comment can be saved. The independent run of `node --test tests/api.test.js` passed all three tests, including the assignment and ownership assertions.
+
+### Review 4 — Database and request validation
+
+CodeZero traced three rules through the registration and ticket creation routes. MongoDB's unique email index rejects duplicate stored addresses, and Express maps the duplicate-key error to HTTP 409. The Mongoose ticket schema requires a title and limits it to 140 characters. Express rejects whitespace-only titles before creating a ticket.
+
+The earlier independent API run passed all three tests. The registration test confirmed that registering the same email with different capitalization returned 409. The ticket test confirmed that four invalid requests returned 400 and left the ticket count unchanged. These assertions cover the HTTP behavior. Direct Mongoose validation failures and registration password-length boundaries remain untested by this suite.
+
+### Review 5 — Ticket submission from the form to the detail screen
+
+CodeZero traced the form submission from `NewTicket` in `client/Forms.jsx` through the POST to `/api/v1/tickets`. Express verifies the session, checks the employee role and validates the fields. The server computes the priority and deadline, selects an agent by workload, and saves the ticket with Mongoose. React uses the HTTP 201 response to show the saved ticket's detail screen, then refreshes the queue.
+
+The Chromium workflow previously passed. In `tests/browser.js`, the employee submits a ticket and sees its title, the assigned agent comments and resolves it, and the employee closes it. After reloading and reopening the ticket, the test checks the Closed badge. The exact Critical priority and two-hour deadline for high impact and high urgency are independently asserted in `tests/api.test.js`.
 
 ## Known limitations
 
