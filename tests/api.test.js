@@ -45,6 +45,76 @@ async function staff(name, role) {
     .expect(200);
   return { user, session };
 }
+test("Registration stores a password hash and login establishes an employee session", async () => {
+  const credentials = { email: "LoginCheck@example.test", password };
+  const registration = { ...credentials, name: "Login check" };
+  await request(app)
+    .post(path + "/auth/register")
+    .send(registration)
+    .expect(201);
+  const user = await User.findOne({
+    email: credentials.email.toLowerCase(),
+  }).select("+passwordHash");
+  assert.ok(user);
+  assert.notEqual(user.passwordHash, password);
+  assert.ok(await bcrypt.compare(password, user.passwordHash));
+  await request(app)
+    .post(path + "/auth/register")
+    .send({ ...registration, email: credentials.email.toLowerCase() })
+    .expect(409);
+  const session = request.agent(app);
+  await session
+    .post(path + "/auth/login")
+    .send({ ...credentials, password: "incorrect" })
+    .expect(401);
+  await session.get(path + "/auth/me").expect(401);
+  await session
+    .post(path + "/auth/login")
+    .send(credentials)
+    .expect(200);
+  const { body } = await session.get(path + "/auth/me").expect(200);
+  assert.deepEqual(body, {
+    id: user.id,
+    name: registration.name,
+    role: "EMPLOYEE",
+  });
+});
+
+test("Ticket creation validates input and persists the server-calculated deadline and owner", async () => {
+  const owner = await employee("CreationCheck");
+  const endpoint = path + "/tickets";
+  const input = {
+    title: "Floor network down",
+    description: "All desks affected",
+    category: "Network",
+    impact: "HIGH",
+    urgency: "HIGH",
+  };
+  const before = await Ticket.countDocuments();
+  await request(app).post(endpoint).send(input).expect(401);
+  for (const invalid of [
+    { title: " " },
+    { impact: "UNKNOWN" },
+    { urgency: "" },
+    { category: "Invalid" },
+  ]) {
+    await owner
+      .post(endpoint)
+      .send({ ...input, ...invalid })
+      .expect(400);
+  }
+  assert.equal(await Ticket.countDocuments(), before);
+  const { body } = await owner.post(endpoint).send(input).expect(201);
+  const saved = await Ticket.findById(body._id);
+  const { body: requester } = await owner.get(path + "/auth/me").expect(200);
+  assert.equal(saved.createdBy.toString(), requester.id);
+  assert.equal(saved.status, "OPEN");
+  assert.equal(saved.priority, "CRITICAL");
+  assert.equal(saved.dueAt - saved.createdAt, 2 * 3600000);
+  const detail = await owner.get(endpoint + "/" + saved.id).expect(200);
+  assert.equal(detail.body.dueAt, saved.dueAt.toISOString());
+});
+
 test("Ticket lifecycle persists, balances assignments, and enforces ownership and transitions", async () => {
   const owner = await employee("Maya"),
     other = await employee("Bea");

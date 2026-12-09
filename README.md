@@ -79,6 +79,18 @@ Run `npm run build` followed by `npm start`. Express serves the built React app 
 
 ## Testing
 
+### Backend phase verification
+
+On December 9, 2026, `npm test` passed all 13 tests on Node.js 24.20.0 using an isolated local MongoDB server. The production build and Chromium ticket workflow also passed.
+
+| Area | Implementation | Observed result |
+| --- | --- | --- |
+| MongoDB setup | [Connection and index initialization](server/start.js), [schemas](server/models.js) | The API wrote user and ticket documents to MongoDB. The integration tests read those documents back and checked their stored fields. |
+| Authentication | [Express authentication routes](server/app.js) | Registration returned 201 and stored a bcrypt hash. Duplicate registration returned 409. Incorrect credentials returned 401. A valid login established an employee session. |
+| Ticket creation | [Ticket route](server/app.js), [priority and SLA rules](server/policy.js) | Invalid submissions created zero documents. A valid high-impact, high-urgency request returned 201 and persisted an open Critical ticket owned by the requester with a two-hour deadline. |
+
+Run [the API integration tests](tests/api.test.js) alone with `node --test tests/api.test.js`, or use the full verification commands below.
+
 ```sh
 npm test
 npx playwright install chromium
