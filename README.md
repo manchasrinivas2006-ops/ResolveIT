@@ -101,15 +101,19 @@ The Node.js test runner checks all nine priority combinations, four deadline dur
 
 ## AI development experience
 
-Codex assisted with implementation and testing. The Code0 VS Code extension was installed during development. The required three verified Code0 activity records are pending. The following review prompts are prepared for the extension:
+All three CodeZero reviews are complete.
 
-| Review prompt                                                                         | Independent check to perform                                                                        |
-| ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Trace what happens when an agent resolves a ticket exactly at its deadline.           | Compare the explanation with the equality and one-millisecond-late cases in `tests/policy.test.js`. |
-| Explain how an agent with zero assigned tickets enters the assignment decision.       | Inspect `agentsByWorkload` and run the two-agent assignment assertions in `tests/api.test.js`.      |
-| Trace the authorization check when a different employee tries to comment on a ticket. | Check the scoped lookup and the API test expecting HTTP 404 before a comment can be saved.          |
+### Review 1 — SLA deadline boundary
 
-For each completed interaction, record the actual Code0 finding, the independent check and the observed outcome.
+CodeZero traced the strict `>` comparison in `server/policy.js`. A ticket resolved exactly at its deadline meets the SLA. Resolving it one millisecond later breaches it. The independent run of `node --test tests/policy.test.js` passed all 10 tests, including the deadline boundary assertions.
+
+### Review 2 — Agent assignment
+
+CodeZero traced `agentsByWorkload()` in `server/app.js`. Active agents with no open or in-progress tickets receive a workload of zero. Equal workloads preserve creation order, with user ID breaking a timestamp tie. The API test verified that Sam received the first ticket and Ari received the next when her workload was lower.
+
+### Review 3 — Comment ownership
+
+CodeZero traced the employee ticket lookup in `server/app.js`. It checks both ticket ID and requester ID. When Bea tries to comment on Maya's ticket, the lookup returns no match and the API responds with HTTP 404 before the comment can be saved. The independent run of `node --test tests/api.test.js` passed all three tests, including the assignment and ownership assertions.
 
 ## Known limitations
 
