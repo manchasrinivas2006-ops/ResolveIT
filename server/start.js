@@ -1,3 +1,4 @@
+
 import "dotenv/config";
 import mongoose from "mongoose";
 import express from "express";
@@ -18,9 +19,16 @@ if (import.meta.main) {
   const secret = process.env.JWT_SECRET;
   if (!secret || secret.length < 32 || secret.startsWith("replace-with"))
     throw new Error("Set a random JWT_SECRET in .env.");
+
   await connect(process.env.MONGO_URI);
+
   const app = createApp(secret, process.env.NODE_ENV === "production");
+
+  // Trust Render's reverse proxy
+  app.set("trust proxy", 1);
+
   app.use(express.static("dist"));
+
   app.listen(process.env.PORT || 3000, () =>
     console.log("ResolveIT server ready."),
   );
