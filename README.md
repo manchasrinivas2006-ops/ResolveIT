@@ -19,10 +19,10 @@ Open **http://127.0.0.1:5173**. For this demo, leave `MONGO_URI` unset. The firs
 
 | Demo role     | Email                   | Password       |
 | ------------- | ----------------------- | -------------- |
-| Employee      | employee@resolveit.test | ResolveIT-demo |
-| Agent · Sam   | agent@resolveit.test    | ResolveIT-demo |
-| Agent · Ari   | agent2@resolveit.test   | ResolveIT-demo |
-| Administrator | admin@resolveit.test    | ResolveIT-demo |
+| Employee      | employee@resolveit.test | 987654321      |
+| Agent · Sam   | agent@resolveit.test    | 987654321      |
+| Agent · Ari   | agent2@resolveit.test   | 987654321      |
+| Administrator | admin@resolveit.test    | 987654321      |
 
 ### Try the main workflow
 
