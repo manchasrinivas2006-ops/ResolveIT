@@ -2,7 +2,7 @@
 import { User, Ticket } from "../server/models.js";
 import { policy } from "../server/policy.js";
 
-export async function seedDemo(password) {
+export async function seedDemo(password, { syncPasswords = false } = {}) {
   const users = [];
   for (const [name, local, role] of [
     ["Maya Patel", "employee", "EMPLOYEE"],
@@ -14,20 +14,28 @@ export async function seedDemo(password) {
       typeof password === "string" ? password : password[local];
     if (
       typeof accountPassword !== "string" ||
-      accountPassword.length < 12 ||
+      accountPassword.length < 8 ||
       Buffer.byteLength(accountPassword) > 72
     )
       throw new Error(
-        "Each demo password must be at least 12 characters and at most 72 bytes.",
+        "Each demo password must be at least 8 characters and at most 72 bytes.",
       );
     const passwordHash = await bcrypt.hash(accountPassword, 10);
-    users.push(
-      await User.findOneAndUpdate(
-        { email: local + "@resolveit.test" },
-        { $setOnInsert: { name, role, passwordHash } },
-        { upsert: true, returnDocument: "after" },
-      ),
-    );
+    const user = await User.findOneAndUpdate(
+      { email: local + "@resolveit.test" },
+      { $setOnInsert: { name, role, passwordHash } },
+      { upsert: true, returnDocument: "after" },
+    ).select("+passwordHash");
+    if (syncPasswords && user.role !== role)
+      throw new Error("Unexpected role for demo account " + local);
+    if (
+      syncPasswords &&
+      !(await bcrypt.compare(accountPassword, user.passwordHash))
+    ) {
+      user.passwordHash = passwordHash;
+      await user.save();
+    }
+    users.push(user);
   }
   const [employee, sam, ari] = users;
   if (await Ticket.exists({ createdBy: employee._id })) return;

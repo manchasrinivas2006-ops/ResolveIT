@@ -26,7 +26,9 @@ if (import.meta.main) {
     if (!passwords || typeof passwords !== "object" || Array.isArray(passwords))
       throw new Error("DEMO_ACCOUNT_PASSWORDS must be an object keyed by demo account.");
     const { seedDemo } = await import("../scripts/demo-data.js");
-    await seedDemo(passwords);
+    await seedDemo(passwords, {
+      syncPasswords: process.env.SYNC_DEMO_PASSWORDS === "true",
+    });
   }
 
   const app = createApp(secret, process.env.NODE_ENV === "production");
