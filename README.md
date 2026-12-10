@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Open **http://127.0.0.1:5173**. For this demo, leave `MONGO_URI` unset. The first run needs internet access to download a MongoDB Community Server binary for your platform. The dev launcher starts that database on loopback, keeps its files under `.local/db`, and seeds example tickets and accounts. Restarting the app preserves tickets. Without a configured JWT secret you sign in again after a restart.
+Open **https://resolveit-tzjj.onrender.com/**. For this demo, leave `MONGO_URI` unset. The first run needs internet access to download a MongoDB Community Server binary for your platform. The dev launcher starts that database on loopback, keeps its files under `.local/db`, and seeds example tickets and accounts. Restarting the app preserves tickets. Without a configured JWT secret you sign in again after a restart.
 
 | Demo role     | Email                   | Password       |
 | ------------- | ----------------------- | -------------- |
