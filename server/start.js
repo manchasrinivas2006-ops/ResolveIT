@@ -21,6 +21,13 @@ if (import.meta.main) {
     throw new Error("Set a random JWT_SECRET in .env.");
 
   await connect(process.env.MONGO_URI);
+  if (process.env.DEMO_ACCOUNT_PASSWORDS) {
+    const passwords = JSON.parse(process.env.DEMO_ACCOUNT_PASSWORDS);
+    if (!passwords || typeof passwords !== "object" || Array.isArray(passwords))
+      throw new Error("DEMO_ACCOUNT_PASSWORDS must be an object keyed by demo account.");
+    const { seedDemo } = await import("../scripts/demo-data.js");
+    await seedDemo(passwords);
+  }
 
   const app = createApp(secret, process.env.NODE_ENV === "production");
 

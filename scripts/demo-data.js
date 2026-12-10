@@ -3,7 +3,6 @@ import { User, Ticket } from "../server/models.js";
 import { policy } from "../server/policy.js";
 
 export async function seedDemo(password) {
-  const passwordHash = await bcrypt.hash(password, 10);
   const users = [];
   for (const [name, local, role] of [
     ["Maya Patel", "employee", "EMPLOYEE"],
@@ -11,6 +10,17 @@ export async function seedDemo(password) {
     ["Ari Shah", "agent2", "AGENT"],
     ["Jordan Lee", "admin", "ADMIN"],
   ]) {
+    const accountPassword =
+      typeof password === "string" ? password : password[local];
+    if (
+      typeof accountPassword !== "string" ||
+      accountPassword.length < 12 ||
+      Buffer.byteLength(accountPassword) > 72
+    )
+      throw new Error(
+        "Each demo password must be at least 12 characters and at most 72 bytes.",
+      );
+    const passwordHash = await bcrypt.hash(accountPassword, 10);
     users.push(
       await User.findOneAndUpdate(
         { email: local + "@resolveit.test" },

@@ -75,6 +75,8 @@ The React client calls same-origin Express routes under `/api/v1`. Express valid
 
 Copy `.env.example` to `.env`. Set `MONGO_URI` to a local or Atlas connection string and `JWT_SECRET` to a random secret of at least 32 characters. A configured database starts without demo users. For a dedicated demonstration database, set `DEMO_PASSWORD` to a password of at least 12 characters and run `npm run seed` to create the four demo identities using that password. Existing accounts retain their passwords.
 
+For a hosted demo, set the secret environment variable `DEMO_ACCOUNT_PASSWORDS` to a JSON object with keys `employee`, `agent`, `agent2`, and `admin`. Give each account a distinct password of at least 12 characters and at most 72 bytes. On startup, ResolveIT creates missing demo accounts and seeds example tickets. Existing accounts retain their passwords and roles.
+
 Run `npm run build` followed by `npm start`. Express serves the built React app and API on port 3000 by default. For an HTTPS deployment set `NODE_ENV=production` to enable secure session cookies. Keep credentials and local database files outside Git.
 
 ## Testing
